@@ -72,3 +72,85 @@ Ai-task-manager/
 │   └── vite.config.js
 ├── .gitignore
 └── README.md
+```
+
+---
+
+## API Endpoints
+
+### Authentication (`/api/auth`)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new user account | Public |
+| `POST` | `/api/auth/login` | Authenticate user & return JWT | Public |
+
+### Tasks (`/api/tasks`)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/tasks` | Fetch user tasks (supports search, filter & sort) | Private |
+| `POST` | `/api/tasks` | Create a new task with optional subtasks | Private |
+| `PUT` | `/api/tasks/:id` | Update task details, status, or subtask states | Private |
+| `DELETE` | `/api/tasks/:id` | Delete a task | Private |
+| `GET` | `/api/tasks/stats` | Retrieve completion rate, status, and priority counts | Private |
+
+### AI Assistant (`/api/ai`)
+| Method | Endpoint | Description | Access |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/ai/breakdown` | Generate task description & actionable subtasks | Private |
+| `GET` | `/api/ai/suggestions` | Generate personalized productivity tips | Private |
+
+---
+
+## Local Setup & Installation
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/Anupyadav9/Ai-task-manager.git](https://github.com/Anupyadav9/Ai-task-manager.git)
+cd Ai-task-manager
+```
+
+### 2. Configure & Run the Backend
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `backend/` (refer to `backend/.env.example`):
+```env
+PORT=5000
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_super_secret_jwt_key
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=your_google_gemini_api_key
+```
+
+Start the backend server:
+```bash
+npm run dev
+```
+
+### 3. Configure & Run the Frontend
+Open a second terminal:
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env` file inside `frontend/` (refer to `frontend/.env.example`):
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the Vite development server:
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser to use the application.
+
+---
+
+## Author
+
+**Anup Yadav** — [@Anupyadav9](https://github.com/Anupyadav9)
